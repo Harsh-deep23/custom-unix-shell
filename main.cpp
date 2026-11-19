@@ -107,8 +107,13 @@ unordered_map <string, function<void(const vector<string>&)>> commands;
         struct dirent* entry = readdir(dir);
 
         while(entry){
-            cout << entry->d_name << " ";
+            string name = entry->d_name;
+            if(name[0] == '.'){
+                entry = readdir(dir);
+                continue;
+            }
             entry = readdir(dir);
+            cout << name << " ";
         }
 
         closedir(dir);
